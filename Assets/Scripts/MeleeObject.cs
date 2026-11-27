@@ -9,6 +9,8 @@ public class MeleeObject : MonoBehaviour
     private float swingTime;
     private float meleeTimer;
 
+    [SerializeField] GameObject swordTrail;
+
     private void OnTriggerEnter(Collider other)
     {
         if (isAttacking)
@@ -67,6 +69,7 @@ public class MeleeObject : MonoBehaviour
     {
         isAttacking = true;
         meleeCollider.enabled = true;
+        swordTrail.SetActive(true);
 
         animator.Play("MeleeSwing");
     }
@@ -75,5 +78,6 @@ public class MeleeObject : MonoBehaviour
     {
         isAttacking = false;
         meleeCollider.enabled = false;
+        swordTrail.SetActive(false);
     }
 }
